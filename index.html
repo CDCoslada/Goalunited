@@ -1648,6 +1648,13 @@ const hofEquiposInternacionales = [
    {n:1,t:"MASTERS INTERNACIONAL PLATA",img:"TrofMastersPlata.png",temp:"56"},
    {n:2,t:"ELITE CHAMPIONS LEAGUE",img:"TrofEliteChampions.png",temp:"17 y 18"}
   ]},
+ {id:"badnews", nombre:"Bad News NH", pais:"POLONIA", escudo:"Bad.png", total:8,
+  titulos:[
+   {n:4,t:"LIGA FOCOS — POLONIA",img:"Trofliga.png",temp:"63, 65, 66 y 67"},
+   {n:1,t:"COPA FOCOS — POLONIA",img:"Trofcopa.png",temp:"69"},
+   {n:2,t:"MASTERS INTERNACIONAL ORO",img:"TrofMastersOro.png",temp:"58 y 61"},
+   {n:1,t:"ELITE CHAMPIONS LEAGUE",img:"TrofEliteChampions.png",temp:"16"}
+  ]},
  {id:"rayan", nombre:"Rayan", pais:"EMIRATOS ÁRABES UNIDOS", escudo:"Rayan.png", total:62,
   titulos:[
    {n:23,t:"LIGA FOCOS — EAU",img:"Trofliga.png",temp:"28, 29, 30, 49, 50, 51, 52, 54, 55, 56, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69 y 70"},
@@ -1679,7 +1686,7 @@ function hofBanderaInternacional(e, ancho="42px", alto="28px"){
  if(e.id==="true" || e.id==="dela"){
   return `<span style="display:flex;align-items:center;justify-content:center;width:${ancho};height:${alto};background:#da251d;flex-shrink:0;" aria-label="Bandera de Vietnam"><span style="color:#ff0;font-size:18px;line-height:1;">★</span></span>`;
  }
- if(e.id==="rybki"){
+ if(e.id==="rybki" || e.id==="badnews"){
   return `<span class="hof-bandera-pl" style="width:${ancho};height:${alto};" aria-label="Bandera de Polonia"><span></span><span></span></span>`;
  }
   if(e.id==="svweststadt"){
@@ -1758,7 +1765,7 @@ if(seccion=="halloffame_internacional"){
  <button class="hof-btn" onclick="mostrar('halloffame')">⬅ VOLVER AL HALL OF FAME</button>`;
 }
 
-const hofEquipoInternacionalSeleccionado=seccion.match(/^halloffame_(rybki|rayan|svweststadt|true|dela)$/);
+const hofEquipoInternacionalSeleccionado=seccion.match(/^halloffame_(rybki|badnews|rayan|svweststadt|true|dela)$/);
 if(hofEquipoInternacionalSeleccionado){
  const e=hofEquiposInternacionales.find(x=>x.id===hofEquipoInternacionalSeleccionado[1]);
  contenido.innerHTML=`
