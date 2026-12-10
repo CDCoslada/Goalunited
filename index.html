@@ -1338,37 +1338,6 @@ contenido.innerHTML=`
 <!-- NOTICIA 1 -->
 <div class="noticia-card">
 
-    <div class="noticia-fecha">📢 04/12/2026</div>
-
-    <div class="noticia-titulo">
-        🏆 Actualizados los Masters Internacionales y nueva incorporación al Hall of Fame
-    </div>
-
-    <div class="noticia-texto">
-
-        <p>
-        Ya están actualizados los historiales de <strong>MASTERS INTERNACIONAL ORO</strong> y <strong>MASTERS INTERNACIONAL PLATA</strong> con los campeones correspondientes a la <strong>temporada 61</strong>.
-        </p>
-
-        <p>
-        En el Masters Internacional Oro, el título ha sido para <strong>Bad News NH (Polonia)</strong>, mientras que en el Masters Internacional Plata el campeón ha sido <strong>DARK ABC Team (Polonia)</strong>.
-        </p>
-
-        <p>
-        Además, <strong>Bad News NH</strong> se incorpora al <strong>HALL OF FAME INTERNACIONAL</strong> tras conquistar su segundo Masters Internacional Oro, que se suma a los títulos que ya figuraban en su palmarés. Con esta nueva incorporación, el equipo polaco alcanza un total de <strong>8 títulos oficiales</strong>.
-        </p>
-
-        <p>
-        ¡Enhorabuena a ambos equipos por sus logros! Seguimos ampliando y actualizando el archivo histórico de GoalUnited para conservar los grandes éxitos de sus competiciones.
-        </p>
-
-    </div>
-</div>
-
-
-<!-- NOTICIA 2 -->
-<div class="noticia-card">
-
     <div class="noticia-fecha">📢 09/11/2026</div>
 
     <div class="noticia-titulo">
@@ -1401,7 +1370,7 @@ contenido.innerHTML=`
 </div>
 
 
-<!-- NOTICIA 3 -->
+<!-- NOTICIA 2 -->
 <div class="noticia-card">
 
     <div class="noticia-fecha">📢 26/10/2026</div>
@@ -1428,7 +1397,7 @@ contenido.innerHTML=`
 </div>
 
 
-<!-- NOTICIA 4 -->
+<!-- NOTICIA 3 -->
 <div class="noticia-card">
 
     <div class="noticia-fecha">📢 02/10/2026</div>
@@ -1471,7 +1440,7 @@ contenido.innerHTML=`
 </div>
 
 
-<!-- NOTICIA 5 -->
+<!-- NOTICIA 4 -->
 <div class="noticia-card">
 
     <div class="noticia-fecha">📢 30/09/2026</div>
@@ -1655,6 +1624,8 @@ const hofEquiposNacionales = [
   titulos:[{n:8,t:"LIGA FOCOS",img:"Trofliga.png",temp:"20, 19, 18, 17, 16, 10, 8 y 5"}]},
  {id:"benimamet", nombre:"Benimamet Atlético [VLC]", escudo:"Benimanet.png", servidor:"FOCOS", total:7,
   titulos:[{n:4,t:"LIGA FOCOS",img:"Trofliga.png",temp:"61, 48, 46 y 43"},{n:3,t:"COPA FOCOS",img:"Trofcopa.png",temp:"69, 50 y 47"}]},
+ {id:"tundra", nombre:"Hijos de la Tundra", escudo:"Tundra.PNG", servidor:"FOCOS", total:12,
+  titulos:[{n:7,t:"LIGA FOCOS",img:"Trofliga.png",temp:"47, 44, 42, 41, 39, 37 y 36"},{n:4,t:"COPA FOCOS",img:"Trofcopa.png",temp:"42, 41, 34 y 29"},{n:1,t:"MASTERS INTERNACIONAL ORO",img:"TrofMastersOro.png",temp:"28"}]},
  {id:"lalin", nombre:"Clube Deportivo Lalín", escudo:"Lalin.png", servidor:"FOCOS", total:6,
   titulos:[{n:2,t:"LIGA FOCOS",img:"Trofliga.png",temp:"70 y 58"},{n:4,t:"COPA FOCOS",img:"Trofcopa.png",temp:"68, 65, 52 y 51"}]},
  {id:"diego", nombre:"Diegotabanera F.C.", escudo:"Diegotabanera.png", servidor:"FOCOS", total:4,
@@ -1811,7 +1782,7 @@ if(hofEquipoInternacionalSeleccionado){
  <button class="hof-btn" onclick="mostrar('halloffame_internacional')">⬅ VOLVER A INTERNACIONAL</button>`;
 }
 
-const hofEquipoSeleccionado=seccion.match(/^halloffame_(malaga|teka|targaryen|nycosmos|benimamet|lalin|diego|pulguense|metal|pontes|celtic)$/);
+const hofEquipoSeleccionado=seccion.match(/^halloffame_(malaga|teka|targaryen|nycosmos|benimamet|tundra|lalin|diego|pulguense|metal|pontes|celtic)$/);
 if(hofEquipoSeleccionado){
  const e=hofEquiposNacionales.find(x=>x.id===hofEquipoSeleccionado[1]);
  contenido.innerHTML=`
