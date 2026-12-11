@@ -1624,7 +1624,7 @@ const hofEquiposNacionales = [
   titulos:[{n:8,t:"LIGA FOCOS",img:"Trofliga.png",temp:"20, 19, 18, 17, 16, 10, 8 y 5"}]},
  {id:"benimamet", nombre:"Benimamet Atlético [VLC]", escudo:"Benimanet.png", servidor:"FOCOS", total:7,
   titulos:[{n:4,t:"LIGA FOCOS",img:"Trofliga.png",temp:"61, 48, 46 y 43"},{n:3,t:"COPA FOCOS",img:"Trofcopa.png",temp:"69, 50 y 47"}]},
- {id:"tundra", nombre:"Hijos de la Tundra", escudo:"Tundra.PNG", servidor:"FOCOS", total:12,
+ {id:"tundra", nombre:"Hijos de la Tundra", escudo:"Tundra.png", servidor:"FOCOS", total:12,
   titulos:[{n:7,t:"LIGA FOCOS",img:"Trofliga.png",temp:"47, 44, 42, 41, 39, 37 y 36"},{n:4,t:"COPA FOCOS",img:"Trofcopa.png",temp:"42, 41, 34 y 29"},{n:1,t:"MASTERS INTERNACIONAL ORO",img:"TrofMastersOro.png",temp:"28"}]},
  {id:"lalin", nombre:"Clube Deportivo Lalín", escudo:"Lalin.png", servidor:"FOCOS", total:6,
   titulos:[{n:2,t:"LIGA FOCOS",img:"Trofliga.png",temp:"70 y 58"},{n:4,t:"COPA FOCOS",img:"Trofcopa.png",temp:"68, 65, 52 y 51"}]},
@@ -1746,8 +1746,9 @@ contenido.innerHTML=`
 }
 
 if(seccion=="halloffame_nacional"){
- const focos=hofEquiposNacionales.filter(e=>e.servidor==="FOCOS");
- const efecto=hofEquiposNacionales.filter(e=>e.servidor==="EFECTO");
+ const ordenarPorTitulos=(a,b)=>b.total-a.total || a.nombre.localeCompare(b.nombre,"es");
+ const focos=hofEquiposNacionales.filter(e=>e.servidor==="FOCOS").sort(ordenarPorTitulos);
+ const efecto=hofEquiposNacionales.filter(e=>e.servidor==="EFECTO").sort(ordenarPorTitulos);
  contenido.innerHTML=`
  <h2><span class="hof-bandera-es" aria-label="Bandera de España"><span></span><span></span><span></span></span> HALL OF FAME — NACIONAL</h2>
  <p class="hof-intro" style="color:#555;">Equipos españoles incorporados al archivo histórico. Los servidores Focos y Efecto se muestran por separado.</p>
@@ -1759,7 +1760,7 @@ if(seccion=="halloffame_nacional"){
 }
 
 if(seccion=="halloffame_internacional"){
- const internacionales=hofEquiposInternacionales;
+ const internacionales=[...hofEquiposInternacionales].sort((a,b)=>b.total-a.total || a.nombre.localeCompare(b.nombre,"es"));
  contenido.innerHTML=`
  <h2>🌍 HALL OF FAME — INTERNACIONAL</h2>
  <p class="hof-intro" style="color:#555;">Equipos internacionales reconocidos por sus títulos nacionales e internacionales.</p>
