@@ -666,6 +666,77 @@ function aplicarEscudosNacionales(seccion) {
 function mostrar(seccion){
 
 let contenido=document.getElementById("contenido");
+if(seccion=="edicion2"){
+
+contenido.innerHTML=`
+
+<h2>🔴 II Liga Elite España</h2>
+
+<div class="tarjeta">
+<h3>👥 Participantes</h3>
+
+<img src="1.Participantes2.jpg" style="
+width:100%;
+max-width:400px;
+height:auto;
+display:block;
+margin:0 auto;
+border-radius:15px;
+">
+
+</div>
+<div class="tarjeta">
+<h3>📊 Fase de Grupos</h3>
+<img src="2.Fase_liga2.jpg" style="
+width:100%;
+max-width:900px;
+height:auto;
+display:block;
+margin-left:0;
+border-radius:15px;
+">
+</div>
+
+<div class="tarjeta">
+<h3>🎯 Eliminatorias</h3>
+<img src="3.Fase eliminatoria2.jpg" style="
+width:100%;
+max-width:900px;
+height:auto;
+display:block;
+margin-left:0;
+border-radius:15px;
+">
+</div>
+
+<div class="tarjeta">
+<h3>🏆 Final</h3>
+<img src="4.Final2.jpg" style="
+width:100%;
+max-width:400px;
+height:auto;
+display:block;
+margin-left:0;
+border-radius:15px;
+">
+</div>
+
+<button onclick="mostrar('ediciones')" style="
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#d4af37;
+font-weight:bold;
+cursor:pointer;
+margin-top:20px;
+">
+⬅ Volver a Ediciones
+</button>
+
+`;
+
+}
+
 if(seccion=="sugerencias"){
 contenido.innerHTML=`
 <h2>💬 BUZÓN DE SUGERENCIAS</h2>
@@ -1720,7 +1791,27 @@ contenido.innerHTML=`
 
 <h2>📚 EDICIONES</h2>
 
-<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0;">
+<div style="display:flex;flex-direction:column;gap:16px;margin:20px 0;">
+
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+
+<h3 style="margin:0;">🏆 II Liga Elite España</h3>
+
+<button onclick="mostrar('edicion2')" style="
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#d4af37;
+color:#07142d;
+font-weight:bold;
+cursor:pointer;
+">
+Ver edición
+</button>
+
+</div>
+
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
 
 <h3 style="margin:0;">🏆 I Liga Elite España</h3>
 
@@ -1735,6 +1826,8 @@ cursor:pointer;
 ">
 Ver edición
 </button>
+
+</div>
 
 </div>
 
