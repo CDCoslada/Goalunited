@@ -378,6 +378,10 @@ color:#999;
 <img src="trofeo.png">
 <span>HALL OF FAME</span>
 </button>
+<button class="menu-btn" onclick="mostrar('sugerencias')">
+<img src="sugerencias.png" onerror="this.style.display='none'">
+<span>BUZÓN DE SUGERENCIAS</span>
+</button>
 
 </nav>
 
@@ -464,7 +468,87 @@ i.src=c+'&LANG='+encodeURIComponent(navigator.language)+'&RES='+screen.width+'x'
 <!-- Contador de visitas https://counter.gratis ENDE -->
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+
+// CONFIGURACIÓN DEL MURO: sustituye estos dos valores por los de tu proyecto Supabase.
+const SUPABASE_URL = "https://deelevlmmcjdprjyriaa.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_NVchMkz5akvGvL-HJYcBTQ_fb-nBz0t";
+let clienteSupabase = null;
+if (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PEGA_AQUI") && !SUPABASE_ANON_KEY.includes("PEGA_AQUI")) {
+    clienteSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+
+function escaparHTML(valor) {
+    return String(valor).replace(/[&<>"']/g, caracter => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[caracter]));
+}
+
+function activarMuroSugerencias() {
+    const formulario = document.getElementById("formSugerencia");
+    if (!formulario) return;
+    formulario.addEventListener("submit", async evento => {
+        evento.preventDefault();
+        const estado = document.getElementById("estadoSugerencia");
+        const boton = document.getElementById("btnEnviarSugerencia");
+        const nick = document.getElementById("sugerenciaNick").value.trim();
+        const mensaje = document.getElementById("sugerenciaTexto").value.trim();
+        if (!clienteSupabase) {
+            estado.textContent = "El muro aún no está conectado. Falta completar la configuración de Supabase.";
+            return;
+        }
+        if (!nick || !mensaje || nick.length > 30 || mensaje.length > 1000) {
+            estado.textContent = "Revisa el nick y el texto (máximo 30 y 1.000 caracteres).";
+            return;
+        }
+        const ultimoEnvio = Number(localStorage.getItem("goalunited_ultimo_envio_sugerencia") || 0);
+        if (Date.now() - ultimoEnvio < 60000) {
+            estado.textContent = "Espera un minuto antes de publicar otra sugerencia.";
+            return;
+        }
+        boton.disabled = true;
+        boton.textContent = "Publicando...";
+        estado.textContent = "";
+        const { error } = await clienteSupabase.from("sugerencias").insert([{ nick, mensaje }]);
+        boton.disabled = false;
+        boton.textContent = "📨 PUBLICAR SUGERENCIA";
+        if (error) {
+            estado.textContent = "No se ha podido publicar. Inténtalo de nuevo más tarde.";
+            console.error("Error al publicar sugerencia:", error);
+            return;
+        }
+        localStorage.setItem("goalunited_ultimo_envio_sugerencia", String(Date.now()));
+        formulario.reset();
+        estado.textContent = "¡Sugerencia publicada! Gracias por participar.";
+        cargarSugerencias();
+    });
+}
+
+async function cargarSugerencias() {
+    const lista = document.getElementById("listaSugerencias");
+    if (!lista) return;
+    if (!clienteSupabase) {
+        lista.textContent = "El muro está preparado, pero todavía falta conectarlo a Supabase. Sigue los pasos de configuración que acompañan a este archivo.";
+        return;
+    }
+    lista.textContent = "Cargando sugerencias...";
+    const { data, error } = await clienteSupabase.from("sugerencias").select("id,nick,mensaje,created_at").order("created_at", { ascending: false }).limit(50);
+    if (error) {
+        lista.textContent = "No se han podido cargar las sugerencias. Vuelve a intentarlo en unos instantes.";
+        console.error("Error al cargar sugerencias:", error);
+        return;
+    }
+    if (!data || data.length === 0) {
+        lista.textContent = "Todavía no hay sugerencias. ¡Sé el primero en participar!";
+        return;
+    }
+    lista.innerHTML = data.map(item => {
+        const fecha = new Date(item.created_at).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" });
+        return `<article style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:14px;margin:12px 0;">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;"><strong>${escaparHTML(item.nick)}</strong><small style="opacity:.75;">${escaparHTML(fecha)}</small></div>
+<p style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;">${escaparHTML(item.mensaje)}</p>
+</article>`;
+    }).join("");
+}
 
 // Escudos en tablas de competiciones nacionales
 function aplicarEscudosNacionales(seccion) {
@@ -582,77 +666,32 @@ function aplicarEscudosNacionales(seccion) {
 function mostrar(seccion){
 
 let contenido=document.getElementById("contenido");
-if(seccion=="edicion2"){
-
+if(seccion=="sugerencias"){
 contenido.innerHTML=`
-
-<h2>🔴 II Liga Elite España</h2>
-
-<div class="tarjeta">
-<h3>👥 Participantes</h3>
-
-<img src="1.Participantes2.jpg" style="
-width:100%;
-max-width:400px;
-height:auto;
-display:block;
-margin:0 auto;
-border-radius:15px;
-">
-
+<h2>💬 BUZÓN DE SUGERENCIAS</h2>
+<div class="tarjeta" style="max-width:900px;margin:20px auto;padding:22px;">
+<p style="margin-bottom:16px;line-height:1.6;">Este es el espacio de la comunidad. Comparte ideas para mejorar GoalUnitedBar, proponer torneos o sugerir nuevas funcionalidades. No necesitas registrarte: basta con indicar tu nick.</p>
+<form id="formSugerencia" style="display:flex;flex-direction:column;gap:12px;">
+<label for="sugerenciaNick" style="font-weight:bold;">Tu nick</label>
+<input id="sugerenciaNick" name="nick" maxlength="30" required placeholder="¿Cómo te conocemos?" autocomplete="nickname" style="padding:12px;border-radius:8px;border:1px solid #9aa8bd;font-size:16px;">
+<label for="sugerenciaTexto" style="font-weight:bold;">Tu sugerencia</label>
+<textarea id="sugerenciaTexto" name="mensaje" maxlength="1000" required rows="4" placeholder="Escribe aquí tu propuesta..." style="padding:12px;border-radius:8px;border:1px solid #9aa8bd;font-size:16px;resize:vertical;"></textarea>
+<button id="btnEnviarSugerencia" type="submit" style="padding:12px 20px;border:0;border-radius:9px;background:#d4af37;color:#07142d;font-weight:bold;font-size:16px;cursor:pointer;">📨 PUBLICAR SUGERENCIA</button>
+<p id="estadoSugerencia" role="status" aria-live="polite" style="margin:0;"></p>
+</form>
 </div>
-<div class="tarjeta">
-<h3>📊 Fase de Grupos</h3>
-<img src="2.Fase_liga2.jpg" style="
-width:100%;
-max-width:900px;
-height:auto;
-display:block;
-margin-left:0;
-border-radius:15px;
-">
+<div class="tarjeta" style="max-width:900px;margin:20px auto;padding:22px;">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+<h3 style="margin:0;">📋 Sugerencias de la comunidad</h3>
+<button type="button" onclick="cargarSugerencias()" style="padding:8px 14px;border:0;border-radius:8px;background:#d4af37;color:#07142d;font-weight:bold;cursor:pointer;">↻ Actualizar</button>
 </div>
-
-<div class="tarjeta">
-<h3>🎯 Eliminatorias</h3>
-<img src="3.Fase eliminatoria2.jpg" style="
-width:100%;
-max-width:900px;
-height:auto;
-display:block;
-margin-left:0;
-border-radius:15px;
-">
+<div id="listaSugerencias" style="margin-top:16px;">Cargando sugerencias...</div>
 </div>
-
-<div class="tarjeta">
-<h3>🏆 Final</h3>
-<img src="4.Final2.jpg" style="
-width:100%;
-max-width:400px;
-height:auto;
-display:block;
-margin-left:0;
-border-radius:15px;
-">
-</div>
-
-<button onclick="mostrar('ediciones')" style="
-padding:10px 20px;
-border:none;
-border-radius:10px;
-background:#d4af37;
-font-weight:bold;
-cursor:pointer;
-margin-top:20px;
-">
-⬅ Volver a Ediciones
-</button>
-
 `;
-
+activarMuroSugerencias();
+cargarSugerencias();
+return;
 }
-
 if(seccion=="edicion1"){
 
 contenido.innerHTML=`
@@ -1676,24 +1715,6 @@ if(seccion=="ediciones"){
 contenido.innerHTML=`
 
 <h2>📚 EDICIONES</h2>
-
-<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0;">
-
-<h3 style="margin:0;">🏆 II Liga Elite España</h3>
-
-<button onclick="mostrar('edicion2')" style="
-padding:10px 20px;
-border:none;
-border-radius:10px;
-background:#d4af37;
-color:#07142d;
-font-weight:bold;
-cursor:pointer;
-">
-Ver edición
-</button>
-
-</div>
 
 <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0;">
 
