@@ -2730,6 +2730,7 @@ ${seccion=="ligafocos" ? `
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada69')">⚽ TEMPORADA 69</button>
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada68')">⚽ TEMPORADA 68</button>
 ` : `
+<button class="boton-competicion" onclick="mostrar('${seccion}_temporada71')">⚽ TEMPORADA 71</button>
 <button class="boton-competicion" onclick="mostrar('${seccion}_temporada70')">⚽ TEMPORADA 70</button>
 `}
 
@@ -3561,6 +3562,26 @@ border-radius:10px;
 `;
 
 }
+if(seccion=="copafocos_temporada71"){
+
+contenido.innerHTML=`
+
+<button onclick="mostrar('copafocos')">⬅ VOLVER</button>
+
+<h2>🥇 COPA FOCOS - TEMPORADA 71</h2>
+
+<img src="Temp71Focosc.jpg" style="
+width:100%;
+max-width:1200px;
+display:block;
+margin:20px auto;
+border-radius:10px;
+">
+
+`;
+
+}
+
 if(seccion=="copafocos_temporada70"){
 
 contenido.innerHTML=`
@@ -3570,6 +3591,26 @@ contenido.innerHTML=`
 <h2>🥇 COPA FOCOS - TEMPORADA 70</h2>
 
 <img src="Temp70Focosc.jpg" style="
+width:100%;
+max-width:1200px;
+display:block;
+margin:20px auto;
+border-radius:10px;
+">
+
+`;
+
+}
+
+if(seccion=="copaefecto_temporada71"){
+
+contenido.innerHTML=`
+
+<button onclick="mostrar('copaefecto')">⬅ VOLVER</button>
+
+<h2>🥇 COPA EFECTO - TEMPORADA 71</h2>
+
+<img src="Temp71Efectoc.jpg" style="
 width:100%;
 max-width:1200px;
 display:block;
