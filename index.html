@@ -1913,7 +1913,8 @@ const hofEquiposNacionalesBase = [
  {id:"metal", nombre:"Metal Attack", escudo:"Metal.png", servidor:"EFECTO", titulosManuales:[]},
  {id:"pontes", nombre:"R.C.D. As Pontes", escudo:"Pontes.png", servidor:"EFECTO", titulosManuales:[]},
  {id:"celtic", nombre:"Celtic Toledo F.C.", escudo:"Celtictoledo.png", servidor:"EFECTO", titulosManuales:[]},
- {id:"cdb", nombre:"CDB F.C.", escudo:"Blanes.png", servidor:"EFECTO", titulosManuales:[]}
+ {id:"cdb", nombre:"CDB F.C.", escudo:"Blanes.png", servidor:"EFECTO", titulosManuales:[]},
+ {id:"racing1913", nombre:"Racing 1913", escudo:"Racing.png", servidor:"EFECTO", titulosManuales:[]}
 ];
 
 // Equipos internacionales del Hall of Fame.
@@ -3100,7 +3101,7 @@ if(seccion=="halloffame_nacional"){
 }
 
 
-const hofEquipoSeleccionado=seccion.match(/^halloffame_(malaga|teka|targaryen|nycosmos|benimamet|tundra|lalin|diego|pulguense|metal|pontes|celtic|cdb)$/);
+const hofEquipoSeleccionado=seccion.match(/^halloffame_(malaga|teka|targaryen|nycosmos|benimamet|tundra|lalin|diego|pulguense|metal|pontes|celtic|cdb|racing1913)$/);
 if(hofEquipoSeleccionado){
  const e=hofEquiposNacionales.find(x=>x.id===hofEquipoSeleccionado[1]);
  contenido.innerHTML=`
