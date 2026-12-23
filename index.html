@@ -2892,22 +2892,178 @@ const historicoCopaEfecto = [
     [1, "", ""],
 ];
 
+// Historiales de campeones de las ligas. Se generan desde los datos
+// que aparecen en sus respectivos palmareses para evitar rankings manuales.
+const historicoLigaFocos = [
+    [70, "Clube Deportivo Lalín"] ,
+    [69, "Málaga Champion"] ,
+    [68, "Diegotabanera F.C."] ,
+    [67, "Diegotabanera F.C."] ,
+    [66, "Diegotabanera F.C."] ,
+    [65, "Málaga Champion"] ,
+    [64, "Málaga Champion"] ,
+    [63, "Málaga Champion"] ,
+    [62, "Targaryen C.F."] ,
+    [61, "Benimamet Atlético [VLC]"] ,
+    [60, "Targaryen C.F."] ,
+    [59, "Málaga Champion"] ,
+    [58, "Clube Deportivo Lalín"] ,
+    [57, "Targaryen C.F."] ,
+    [56, "Málaga Champion"] ,
+    [55, "Targaryen C.F."] ,
+    [54, "Zama United"] ,
+    [53, "Furia A.C."] ,
+    [52, "Málaga Champion"] ,
+    [51, "Málaga Champion"] ,
+    [50, "Málaga Champion"] ,
+    [49, "Targaryen C.F."] ,
+    [48, "Benimamet Atlético [VLC]"] ,
+    [47, "Hijos de la Tundra"] ,
+    [46, "Benimamet Atlético [VLC]"] ,
+    [45, "Birras United SSC"] ,
+    [44, "Hijos de la Tundra"] ,
+    [43, "Benimamet Atlético [VLC]"] ,
+    [42, "Hijos de la Tundra"] ,
+    [41, "Hijos de la Tundra"] ,
+    [40, "restos del mundo"] ,
+    [39, "Hijos de la Tundra"] ,
+    [38, "Midnight C.F."] ,
+    [37, "Hijos de la Tundra"] ,
+    [36, "Hijos de la Tundra"] ,
+    [35, "Erase una hez!"] ,
+    [34, "FerPectamente"] ,
+    [33, "restos del mundo"] ,
+    [32, "Teka Cantabria"] ,
+    [31, "Teka Cantabria"] ,
+    [30, "Teka Cantabria"] ,
+    [29, "Atletico Murcia"] ,
+    [28, "Teka Cantabria"] ,
+    [27, "Teka Cantabria"] ,
+    [26, "C.F. Allives"] ,
+    [25, "Teka Cantabria"] ,
+    [24, "Javivove C.F."] ,
+    [23, "Teka Cantabria"] ,
+    [22, "Real Español C.F."] ,
+    [21, "Kathmandu"] ,
+    [20, "N.Y. Cosmos [ESP]"] ,
+    [19, "N.Y. Cosmos [ESP]"] ,
+    [18, "N.Y. Cosmos [ESP]"] ,
+    [17, "N.Y. Cosmos [ESP]"] ,
+    [16, "N.Y. Cosmos [ESP]"] ,
+    [15, "Sin Frenos"] ,
+    [14, "FerPectamente"] ,
+    [13, "Teka Cantabria"] ,
+    [12, "Pericus F.C."] ,
+    [11, "Pablitos Team"] ,
+    [10, "N.Y. Cosmos [ESP]"] ,
+    [9, "Peloteros [CAT]"] ,
+    [8, "N.Y. Cosmos [ESP]"] ,
+    [7, "C.F. Allives"] ,
+    [6, "IES Matilla"] ,
+    [5, "N.Y. Cosmos [ESP]"] ,
+    [4, "Salamero"] ,
+    [3, "Salamero"] ,
+    [2, "Euskal Athletic"] ,
+    [1, "Furia Roja C.F."]
+];
+
+const historicoLigaEfecto = [
+    [70, "R.C.D. As Pontes"] ,
+    [69, "Lord Leon Dorado (Chile)"] ,
+    [68, "Lord Leon Dorado (Chile)"] ,
+    [67, "R.C.D. As Pontes"] ,
+    [66, "R.C.D. As Pontes"] ,
+    [65, "Abeljorge CF"] ,
+    [64, "R.C.D. As Pontes"] ,
+    [63, "U.D. Pulguense"] ,
+    [62, "Secondigliano USCC"] ,
+    [61, "Abeljorge CF"] ,
+    [60, "Secondigliano USCC"] ,
+    [59, "A.D. San Jose"] ,
+    [58, "Celtic Toledo F.C."] ,
+    [57, "Valencia C.F"] ,
+    [56, "U.D. Pulguense"] ,
+    [55, "Valencia C.F"] ,
+    [54, "Valencia C.F"] ,
+    [53, "Muro de Castellanos"] ,
+    [52, "U.D. Pulguense"] ,
+    [51, "U.D. Pulguense"] ,
+    [50, "U.D. Pulguense"] ,
+    [49, "Metal Attack"] ,
+    [48, "U.D. Pulguense"] ,
+    [47, "Metal Attack"] ,
+    [46, "Metal Attack"] ,
+    [45, "ZIPI TEAM"] ,
+    [44, "U.D. Pulguense"] ,
+    [43, "Celtic Toledo F.C."] ,
+    [42, "Celtic Toledo F.C."] ,
+    [41, "U.D. Pulguense"] ,
+    [40, "U.D. Pulguense"] ,
+    [39, "ZIPI TEAM"] ,
+    [38, "Racing 1913"] ,
+    [37, "U.D. Pulguense"] ,
+    [36, "Los Buitres"] ,
+    [35, "U.D. CAÑAMERA"] ,
+    [34, "Racing 1913"] ,
+    [33, "U.D. Pulguense"] ,
+    [32, "U.D. Pulguense"] ,
+    [31, "U.D. Pulguense"] ,
+    [30, "CDB F.C."] ,
+    [29, "CDB F.C."] ,
+    [28, "CDB F.C."] ,
+    [27, "CDB F.C."] ,
+    [26, "U.D. Pulguense"] ,
+    [25, "Racing 1913"] ,
+    [24, "Unió Esportiva Sant Andreu"] ,
+    [23, "Racing 1913"] ,
+    [22, "Spanish United"] ,
+    [21, "—"] ,
+    [20, "—"] ,
+    [19, "—"] ,
+    [18, "—"] ,
+    [17, "—"] ,
+    [16, "—"] ,
+    [15, "—"] ,
+    [14, "—"] ,
+    [13, "—"] ,
+    [12, "—"] ,
+    [11, "—"] ,
+    [10, "—"] ,
+    [9, "—"] ,
+    [8, "—"] ,
+    [7, "—"] ,
+    [6, "—"] ,
+    [5, "—"] ,
+    [4, "—"] ,
+    [3, "—"] ,
+    [2, "—"] ,
+    [1, "—"]
+];
+
+function normalizarNombreEquipo(nombre) {
+    return String(nombre || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
 // ========================================
 // FUNCIONES PARA GENERAR LOS RANKINGS
 // ========================================
 
 function generarRankingCopa(historial) {
-    const titulos = {};
+    const titulos = new Map();
 
     historial.forEach(([temporada, campeon]) => {
-        if (!campeon) return;
-
-        titulos[campeon] = (titulos[campeon] || 0) + 1;
+        if (!campeon || campeon.trim() === "—") return;
+        const clave = normalizarNombreEquipo(campeon);
+        if (!clave) return;
+        const actual = titulos.get(clave) || { equipo: campeon.trim(), cantidad: 0 };
+        actual.cantidad += 1;
+        titulos.set(clave, actual);
     });
 
-    return Object.entries(titulos)
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-        .map(([equipo, cantidad], indice) => `
+    return [...titulos.values()]
+        .sort((a, b) => b.cantidad - a.cantidad || a.equipo.localeCompare(b.equipo, "es"))
+        .map(({ equipo, cantidad }, indice) => `
             <tr>
                 <td style="padding:10px;">${indice + 1}</td>
                 <td style="padding:10px;">${equipo}</td>
@@ -3257,100 +3413,28 @@ if (seccion === "copaefecto_ranking") {
         "#d4af37"
     );
 }
-  if(
-    seccion.endsWith("_ranking") &&
-    seccion !== "copafocos_ranking" &&
-    seccion !== "copaefecto_ranking" &&
-    seccion !== "masteroro_ranking" &&
-    seccion !== "masterplata_ranking" &&
-    seccion !== "elitechampions_ranking"
-){
+  if (seccion === "ligafocos_ranking" || seccion === "ligaefecto_ranking") {
+    const esEfecto = seccion === "ligaefecto_ranking";
+    const volver = esEfecto ? "ligaefecto" : "ligafocos";
+    const nombre = esEfecto ? "EFECTO" : "FOCOS";
+    const color = esEfecto ? "#d4af37" : "#b71c1c";
+    const historial = esEfecto ? historicoLigaEfecto : historicoLigaFocos;
 
-let volver=seccion.replace("_ranking","");
-let esEfecto=(volver==="ligaefecto");
-
-let filasRanking = esEfecto ? `
-
-<tr><td>🥇 1</td><td>U. D. Pulguense</td><td>12</td></tr>
-<tr><td>🥈 2</td><td>R.C.D. As Pontes</td><td>4</td></tr>
-<tr><td>🥉 3</td><td>Celtic Toledo F.C.</td><td>3</td></tr>
-<tr><td>🥉 3</td><td>Metal Attack</td><td>3</td></tr>
-<tr><td>🥉 3</td><td>Valencia C.F.</td><td>3</td></tr>
-<tr><td>6</td><td>Abeljorge CF</td><td>2</td></tr>
-<tr><td>6</td><td>Lord Leon Dorado (Chile)</td><td>2</td></tr>
-<tr><td>6</td><td>Secondigliano USCC</td><td>2</td></tr>
-<tr><td>9</td><td>A.D. San Jose</td><td>1</td></tr>
-<tr><td>9</td><td>Muro de Castellanos</td><td>1</td></tr>
-
-` : `
-
-<tr><td>🥇 1</td><td>Málaga Champion</td><td>9</td></tr>
-<tr><td>🥈 2</td><td>Teka Cantabria</td><td>8</td></tr>
-<tr><td>🥈 2</td><td>N.Y. Cosmos [ESP]</td><td>8</td></tr>
-<tr><td>4</td><td>Hijos de la Tundra</td><td>7</td></tr>
-<tr><td>5</td><td>Targaryen C.F.</td><td>5</td></tr>
-<tr><td>6</td><td>Benimamet Atlético [VLC]</td><td>4</td></tr>
-<tr><td>7</td><td>Diegotabanera F.C.</td><td>3</td></tr>
-<tr><td>8</td><td>C.F. Allives</td><td>2</td></tr>
-<tr><td>8</td><td>Clube Deportivo Lalín</td><td>2</td></tr>
-<tr><td>8</td><td>FerPectamente</td><td>2</td></tr>
-<tr><td>8</td><td>restos del mundo</td><td>2</td></tr>
-<tr><td>8</td><td>Salamero</td><td>2</td></tr>
-<tr><td>13</td><td>Atlético Murcia</td><td>1</td></tr>
-<tr><td>13</td><td>Birras United SSC (Retired)</td><td>1</td></tr>
-<tr><td>13</td><td>Erase una hez!</td><td>1</td></tr>
-<tr><td>13</td><td>Euskal Athletic</td><td>1</td></tr>
-<tr><td>13</td><td>Furia A.C.</td><td>1</td></tr>
-<tr><td>13</td><td>Furia Roja C.F.</td><td>1</td></tr>
-<tr><td>13</td><td>IES Matilla</td><td>1</td></tr>
-<tr><td>13</td><td>Javivove C.F.</td><td>1</td></tr>
-<tr><td>13</td><td>Kathmandu</td><td>1</td></tr>
-<tr><td>13</td><td>Midnight C.F.</td><td>1</td></tr>
-<tr><td>13</td><td>Pablitos Team</td><td>1</td></tr>
-<tr><td>13</td><td>Peloteros [CAT]</td><td>1</td></tr>
-<tr><td>13</td><td>Pericus F.C.</td><td>1</td></tr>
-<tr><td>13</td><td>Real Español C.F.</td><td>1</td></tr>
-<tr><td>13</td><td>Sin Frenos</td><td>1</td></tr>
-<tr><td>13</td><td>Zama United</td><td>1</td></tr>
-
-`;
-
-contenido.innerHTML=`
-
-<button onclick="mostrar('${volver}')">⬅ VOLVER</button>
-
-<h2 style="text-align:center;">
-🏆 RANKING HISTÓRICO — LIGA ${esEfecto ? "EFECTO" : "FOCOS"}
-</h2>
-
-<p style="text-align:center;">
-Clasificación histórica ordenada por títulos de liga.
-</p>
-
-<div style="overflow-x:auto; margin-top:20px;">
-  <table style="
-    width:100%;
-    border-collapse:collapse;
-    text-align:center;
-    background:#fff;
-    color:#222;
-  ">
-    <thead>
-      <tr style="background:${esEfecto ? "#d4af37" : "#b71c1c"}; color:${esEfecto ? "#07142d" : "#fff"};">
-        <th style="padding:12px;">Pos.</th>
-        <th style="padding:12px;">Equipo</th>
-        <th style="padding:12px;">🏆 Títulos</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      ${filasRanking}
-    </tbody>
-  </table>
-</div>
-
-`;
-
+    contenido.innerHTML = `
+        <button onclick="mostrar('${volver}')">⬅ VOLVER</button>
+        <h2 style="text-align:center;">🏆 RANKING HISTÓRICO — LIGA ${nombre}</h2>
+        <p style="text-align:center;">Clasificación histórica ordenada automáticamente por títulos de liga.</p>
+        <div style="overflow-x:auto; margin-top:20px;">
+            <table style="width:100%;border-collapse:collapse;text-align:center;background:#fff;color:#222;">
+                <thead><tr style="background:${color};color:${esEfecto ? "#07142d" : "#fff"};">
+                    <th style="padding:12px;">Pos.</th>
+                    <th style="padding:12px;">Equipo</th>
+                    <th style="padding:12px;">🏆 Títulos</th>
+                </tr></thead>
+                <tbody>${generarRankingCopa(historial)}</tbody>
+            </table>
+        </div>
+    `;
 }
 
 // ========================================
