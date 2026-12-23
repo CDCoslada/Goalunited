@@ -2708,6 +2708,26 @@ ${seccion=="ligafocos" ? `
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada70')">⚽ TEMPORADA 70</button>
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada69')">⚽ TEMPORADA 69</button>
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada68')">⚽ TEMPORADA 68</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada67')">⚽ TEMPORADA 67</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada66')">⚽ TEMPORADA 66</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada65')">⚽ TEMPORADA 65</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada64')">⚽ TEMPORADA 64</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada63')">⚽ TEMPORADA 63</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada62')">⚽ TEMPORADA 62</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada61')">⚽ TEMPORADA 61</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada60')">⚽ TEMPORADA 60</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada59')">⚽ TEMPORADA 59</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada58')">⚽ TEMPORADA 58</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada57')">⚽ TEMPORADA 57</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada56')">⚽ TEMPORADA 56</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada53')">⚽ TEMPORADA 53</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada52')">⚽ TEMPORADA 52</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada51')">⚽ TEMPORADA 51</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada50')">⚽ TEMPORADA 50</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada49')">⚽ TEMPORADA 49</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada48')">⚽ TEMPORADA 48</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada46')">⚽ TEMPORADA 46</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada45')">⚽ TEMPORADA 45</button>
 ` : `
 <button class="boton-competicion" onclick="mostrar('${seccion}_temporada71')">⚽ TEMPORADA 71</button>
 <button class="boton-competicion" onclick="mostrar('${seccion}_temporada70')">⚽ TEMPORADA 70</button>
@@ -3871,6 +3891,35 @@ contenido.innerHTML=`
 `;
 
 }
+
+    // LIGA EFECTO: temporadas históricas preparadas para añadir sus imágenes.
+    const temporadasLigaEfecto = [67,66,65,64,63,62,61,60,59,58,57,56,53,52,51,50,49,48,46,45];
+    const coincidenciaLigaEfecto = seccion.match(/^ligaefecto_temporada(\d+)$/);
+    if (coincidenciaLigaEfecto && temporadasLigaEfecto.includes(Number(coincidenciaLigaEfecto[1]))) {
+        const temporada = Number(coincidenciaLigaEfecto[1]);
+        contenido.innerHTML = `
+            <button class="boton-competicion" onclick="mostrar('ligaefecto')" style="
+            padding:10px 20px;
+            background:#d4af37;
+            color:#07142d;
+            border:none;
+            border-radius:10px;
+            font-weight:bold;
+            cursor:pointer;
+            margin-bottom:20px;
+            ">⬅ VOLVER A LIGA EFECTO</button>
+
+            <h2>🏆 LIGA EFECTO - TEMPORADA ${temporada}</h2>
+
+            <img src="Temp${temporada}Efecto.jpg" style="
+            width:100%;
+            max-width:1200px;
+            display:block;
+            margin:20px auto;
+            border-radius:10px;
+            ">
+        `;
+    }
 
     aplicarEscudosNacionales(seccion);
 
