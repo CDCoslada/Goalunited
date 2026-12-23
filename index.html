@@ -625,7 +625,6 @@ function aplicarEscudosNacionales(seccion) {
     [/Racing 1913/i, "Racing.png"],
     [/C.A Peñarol/i, "Peñarol.png"],
     [/Manoguars C.F./i, "Manoguars.png"],
-    [/Recreativo Almazara/i, "Almazara.png"],
     [/Mavs F.C./i, "MavsFC.png"],
     [/u\.?\s*d\.? pulguense/i, "Pulguense.png"],
     [/celtic toledo/i, "Celtictoledo.png"],
@@ -1913,7 +1912,8 @@ const hofEquiposNacionalesBase = [
  {id:"pulguense", nombre:"U.D. Pulguense", escudo:"Pulguense.png", servidor:"EFECTO", titulosManuales:[]},
  {id:"metal", nombre:"Metal Attack", escudo:"Metal.png", servidor:"EFECTO", titulosManuales:[]},
  {id:"pontes", nombre:"R.C.D. As Pontes", escudo:"Pontes.png", servidor:"EFECTO", titulosManuales:[]},
- {id:"celtic", nombre:"Celtic Toledo F.C.", escudo:"Celtictoledo.png", servidor:"EFECTO", titulosManuales:[]}
+ {id:"celtic", nombre:"Celtic Toledo F.C.", escudo:"Celtictoledo.png", servidor:"EFECTO", titulosManuales:[]},
+ {id:"cdb", nombre:"CDB F.C.", escudo:"Blanes.png", servidor:"EFECTO", titulosManuales:[]}
 ];
 
 // Equipos internacionales del Hall of Fame.
@@ -2821,7 +2821,7 @@ const historicoCopaEfecto = [
     [71, "Abeljorge CF", "Lord Leon Dorado (Chile)"],
     [70, "Palomos Cojos F.C.", "R.C.D. As Pontes"],
     [69, "Lord Leon Dorado (Chile)", "Lolailos CF"],
-    [68, "Dynamo Churrikistan SK", "A.D. San Jose"],
+    [68, "Dynamo Churrikistan SK", ""],
     [67, "Lolailos CF", "Deportivo Catalan"],
     [66, "Mavs F.C.", "Ibiza Soccer Club"],
     [65, "R.C.D. As Pontes", "Palomos Cojos F.C"],
@@ -2830,9 +2830,9 @@ const historicoCopaEfecto = [
     [62, "Valencia C.F.", "Anarcos Unidos"],
     [61, "C.A Peñarol", "MADRID FCD."],
     [60, "U.D. Pulguense", "FC Pájaros pegajosos"],
-    [59, "U.D. Pulguense", "HUNTERS F.C."],
-    [58, "Ibiza Soccer Club", "Recreativo Almazara"],
-    [57, "Secondigliano USCC", "Dante F.C."],
+    [59, "U.D. Pulguense", "Palomos Cojos F.C"],
+    [58, "Ibiza Soccer Club", ""],
+    [57, "Secondigliano USCC", ""],
     [56, "Siciliana Catania", "Calce Team"],
     [55, "Secondigliano USCC", "Palomos Cojos F.C"],
     [54, "Ibiza Soccer Club", "Valencia C.F"],
@@ -2846,7 +2846,7 @@ const historicoCopaEfecto = [
     [46, ".A.D. San Jose.", "Celtic Toledo F.C."],
     [45, "Metal Attack", "Btta C.F."],
     [44, "U. D. Pulguense", ""],
-    [43, "Santllo [CAT]", "X M C"],
+    [43, "Santllo [CAT]", ""],
     [42, "Metal Attack", ""],
     [41, "ZAPE TEAM", ""],
     [40, "Abeljorge CF", ""],
@@ -3100,7 +3100,7 @@ if(seccion=="halloffame_nacional"){
 }
 
 
-const hofEquipoSeleccionado=seccion.match(/^halloffame_(malaga|teka|targaryen|nycosmos|benimamet|tundra|lalin|diego|pulguense|metal|pontes|celtic)$/);
+const hofEquipoSeleccionado=seccion.match(/^halloffame_(malaga|teka|targaryen|nycosmos|benimamet|tundra|lalin|diego|pulguense|metal|pontes|celtic|cdb)$/);
 if(hofEquipoSeleccionado){
  const e=hofEquiposNacionales.find(x=>x.id===hofEquipoSeleccionado[1]);
  contenido.innerHTML=`
