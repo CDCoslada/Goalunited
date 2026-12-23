@@ -1900,31 +1900,19 @@ box-shadow:0 4px 12px rgba(0,0,0,0.3);
 // HALL OF FAME — NACIONAL
 // Se conserva el diseño original y se amplía únicamente este apartado.
 // ========================================
-const hofEquiposNacionales = [
- {id:"malaga", nombre:"Málaga Champion", escudo:"Malagachampion.png", servidor:"FOCOS", total:15,
-  titulos:[{n:9,t:"LIGA FOCOS",img:"Trofliga.png",temp:"69, 65, 64, 63, 59, 56, 52, 51 y 50"},{n:6,t:"COPA FOCOS",img:"Trofcopa.png",temp:"70, 66, 64, 59, 58 y 49"}]},
- {id:"teka", nombre:"Teka Cantabria", escudo:"Teka.png", servidor:"FOCOS", total:12,
-  titulos:[{n:8,t:"LIGA FOCOS",img:"Trofliga.png",temp:"32, 31, 30, 28, 27, 25, 23 y 13"},{n:3,t:"COPA FOCOS",img:"Trofcopa.png",temp:"25, 15 y 13"},{n:1,t:"MASTERS INTERNACIONAL PLATA",img:"TrofMastersPlata.png",temp:"2"}]},
- {id:"targaryen", nombre:"Targaryen C.F.", escudo:"Targaryen.png", servidor:"FOCOS", total:8,
-  titulos:[{n:5,t:"LIGA FOCOS",img:"Trofliga.png",temp:"62, 60, 57, 55 y 49"},{n:3,t:"COPA FOCOS",img:"Trofcopa.png",temp:"46, 38 y 33"}]},
- {id:"nycosmos", nombre:"N.Y. Cosmos [ESP]", escudo:"Cubillos.png", servidor:"FOCOS", total:8,
-  titulos:[{n:8,t:"LIGA FOCOS",img:"Trofliga.png",temp:"20, 19, 18, 17, 16, 10, 8 y 5"}]},
- {id:"benimamet", nombre:"Benimamet Atlético [VLC]", escudo:"Benimanet.png", servidor:"FOCOS", total:7,
-  titulos:[{n:4,t:"LIGA FOCOS",img:"Trofliga.png",temp:"61, 48, 46 y 43"},{n:3,t:"COPA FOCOS",img:"Trofcopa.png",temp:"69, 50 y 47"}]},
- {id:"tundra", nombre:"Hijos de la Tundra", escudo:"Tundra.png", servidor:"FOCOS", total:12,
-  titulos:[{n:7,t:"LIGA FOCOS",img:"Trofliga.png",temp:"47, 44, 42, 41, 39, 37 y 36"},{n:4,t:"COPA FOCOS",img:"Trofcopa.png",temp:"42, 41, 34 y 29"},{n:1,t:"MASTERS INTERNACIONAL ORO",img:"TrofMastersOro.png",temp:"28"}]},
- {id:"lalin", nombre:"Clube Deportivo Lalín", escudo:"Lalin.png", servidor:"FOCOS", total:6,
-  titulos:[{n:2,t:"LIGA FOCOS",img:"Trofliga.png",temp:"70 y 58"},{n:4,t:"COPA FOCOS",img:"Trofcopa.png",temp:"68, 65, 52 y 51"}]},
- {id:"diego", nombre:"Diegotabanera F.C.", escudo:"Diegotabanera.png", servidor:"FOCOS", total:4,
-  titulos:[{n:3,t:"LIGA FOCOS",img:"Trofliga.png",temp:"68, 67 y 66"},{n:1,t:"COPA FOCOS",img:"Trofcopa.png",temp:"67"}]},
- {id:"pulguense", nombre:"U.D. Pulguense", escudo:"Pulguense.png", servidor:"EFECTO", total:21,
-  titulos:[{n:12,t:"LIGA EFECTO",img:"Trofliga.png",temp:"63, 56, 52, 51, 50, 48, 44, 41, 40, 37, 33 y 32"},{n:9,t:"COPA EFECTO",img:"Trofcopa.png",temp:"60, 59, 44, 37, 34, 32, 29, 26 y 25"}]},
- {id:"metal", nombre:"Metal Attack", escudo:"Metal.png", servidor:"EFECTO", total:6,
-  titulos:[{n:3,t:"LIGA EFECTO",img:"Trofliga.png",temp:"49, 47 y 46"},{n:3,t:"COPA EFECTO",img:"Trofcopa.png",temp:"45, 42 y 31"}]},
- {id:"pontes", nombre:"R.C.D. As Pontes", escudo:"Pontes.png", servidor:"EFECTO", total:5,
-  titulos:[{n:4,t:"LIGA EFECTO",img:"Trofliga.png",temp:"70, 67, 66 y 64"},{n:1,t:"COPA EFECTO",img:"Trofcopa.png",temp:"65"}]},
- {id:"celtic", nombre:"Celtic Toledo F.C.", escudo:"Celtictoledo.png", servidor:"EFECTO", total:5,
-  titulos:[{n:3,t:"LIGA EFECTO",img:"Trofliga.png",temp:"58, 43 y 42"},{n:2,t:"COPA EFECTO",img:"Trofcopa.png",temp:"53 y 51"}]}
+const hofEquiposNacionalesBase = [
+ {id:"malaga", nombre:"Málaga Champion", escudo:"Malagachampion.png", servidor:"FOCOS", titulosManuales:[]},
+ {id:"teka", nombre:"Teka Cantabria", escudo:"Teka.png", servidor:"FOCOS", titulosManuales:[{n:1,t:"MASTERS INTERNACIONAL PLATA",img:"TrofMastersPlata.png",temp:"2"}]},
+ {id:"targaryen", nombre:"Targaryen C.F.", escudo:"Targaryen.png", servidor:"FOCOS", titulosManuales:[]},
+ {id:"nycosmos", nombre:"N.Y. Cosmos [ESP]", escudo:"Cubillos.png", servidor:"FOCOS", titulosManuales:[]},
+ {id:"benimamet", nombre:"Benimamet Atlético [VLC]", escudo:"Benimanet.png", servidor:"FOCOS", titulosManuales:[]},
+ {id:"tundra", nombre:"Hijos de la Tundra", escudo:"Tundra.png", servidor:"FOCOS", titulosManuales:[{n:1,t:"MASTERS INTERNACIONAL ORO",img:"TrofMastersOro.png",temp:"28"}]},
+ {id:"lalin", nombre:"Clube Deportivo Lalín", escudo:"Lalin.png", servidor:"FOCOS", titulosManuales:[]},
+ {id:"diego", nombre:"Diegotabanera F.C.", escudo:"Diegotabanera.png", servidor:"FOCOS", titulosManuales:[]},
+ {id:"pulguense", nombre:"U.D. Pulguense", escudo:"Pulguense.png", servidor:"EFECTO", titulosManuales:[]},
+ {id:"metal", nombre:"Metal Attack", escudo:"Metal.png", servidor:"EFECTO", titulosManuales:[]},
+ {id:"pontes", nombre:"R.C.D. As Pontes", escudo:"Pontes.png", servidor:"EFECTO", titulosManuales:[]},
+ {id:"celtic", nombre:"Celtic Toledo F.C.", escudo:"Celtictoledo.png", servidor:"EFECTO", titulosManuales:[]}
 ];
 
 // Equipos internacionales del Hall of Fame.
@@ -2032,19 +2020,6 @@ contenido.innerHTML=`
 </div>`;
 }
 
-if(seccion=="halloffame_nacional"){
- const ordenarPorTitulos=(a,b)=>b.total-a.total || a.nombre.localeCompare(b.nombre,"es");
- const focos=hofEquiposNacionales.filter(e=>e.servidor==="FOCOS").sort(ordenarPorTitulos);
- const efecto=hofEquiposNacionales.filter(e=>e.servidor==="EFECTO").sort(ordenarPorTitulos);
- contenido.innerHTML=`
- <h2><span class="hof-bandera-es" aria-label="Bandera de España"><span></span><span></span><span></span></span> HALL OF FAME — NACIONAL</h2>
- <p class="hof-intro" style="color:#555;">Equipos españoles incorporados al archivo histórico. Los servidores Focos y Efecto se muestran por separado.</p>
- <h3 style="margin-top:25px;padding:12px;background:#b71c1c;color:white;border-radius:10px;text-align:center;">SERVIDOR FOCOS</h3>
- <div class="hof-equipos">${focos.map(hofTarjetaEquipo).join("")}</div>
- <h3 style="margin-top:30px;padding:12px;background:#d4af37;color:#07142d;border-radius:10px;text-align:center;">SERVIDOR EFECTO</h3>
- <div class="hof-equipos">${efecto.map(hofTarjetaEquipo).join("")}</div>
- <button class="hof-btn" onclick="mostrar('halloffame')">⬅ VOLVER AL HALL OF FAME</button>`;
-}
 
 if(seccion=="halloffame_internacional"){
  const internacionales=[...hofEquiposInternacionales].sort((a,b)=>b.total-a.total || a.nombre.localeCompare(b.nombre,"es"));
@@ -2070,19 +2045,6 @@ if(hofEquipoInternacionalSeleccionado){
  <button class="hof-btn" onclick="mostrar('halloffame_internacional')">⬅ VOLVER A INTERNACIONAL</button>`;
 }
 
-const hofEquipoSeleccionado=seccion.match(/^halloffame_(malaga|teka|targaryen|nycosmos|benimamet|tundra|lalin|diego|pulguense|metal|pontes|celtic)$/);
-if(hofEquipoSeleccionado){
- const e=hofEquiposNacionales.find(x=>x.id===hofEquipoSeleccionado[1]);
- contenido.innerHTML=`
- <h2>🏆 HALL OF FAME — EQUIPO</h2>
- <div class="hof-cabecera-equipo">
-  <img src="${e.escudo}" alt="Escudo de ${e.nombre}" onerror="this.style.opacity='.35';this.alt='Escudo no disponible';">
-  <div><h3>${e.nombre.toUpperCase()}</h3><p class="hof-pais"><span class="hof-bandera-es" aria-label="Bandera de España"><span></span><span></span><span></span></span><span>ESPAÑA · SERVIDOR ${e.servidor}</span></p><p class="hof-total"><strong>${e.total} títulos oficiales${e.excepcion?' · EXCEPCIÓN AL CRITERIO DE ACCESO':''}</strong></p></div>
- </div>
- <h2 style="text-align:center;">PALMARÉS POR COMPETICIÓN</h2>
- <div class="hof-titulos-grid">${e.titulos.map(t=>`<div class="hof-titulo-card"><div class="hof-cantidad">${t.n} ×</div><img src="${t.img}" alt="Trofeo ${t.t}"><strong>${t.t}</strong><div class="hof-temporadas">Temporadas ${t.temp}</div></div>`).join("")}</div>
- <button class="hof-btn" onclick="mostrar('halloffame_nacional')">⬅ VOLVER A NACIONAL</button>`;
-}
 
 if(seccion=="nacionales"){
 
@@ -3055,6 +3017,83 @@ const historicoLigaEfecto = [
     [2, "—"] ,
     [1, "—"]
 ];
+
+// ========================================
+// CÁLCULO AUTOMÁTICO DEL HALL OF FAME NACIONAL
+// Los títulos nacionales salen de los cuatro historiales. Los internacionales
+// se mantienen manuales en titulosManuales y también cuentan para el total.
+// ========================================
+function hofNormalizarNombre(nombre){
+ return String(nombre||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+function hofContarCampeonatos(historial, indiceEquipo){
+ const conteo=new Map(), temporadas=new Map();
+ historial.forEach(fila=>{
+  const nombre=String(fila[indiceEquipo]||"").trim();
+  if(!nombre) return;
+  const clave=hofNormalizarNombre(nombre);
+  conteo.set(clave,(conteo.get(clave)||0)+1);
+  if(!temporadas.has(clave)) temporadas.set(clave,[]);
+  temporadas.get(clave).push(fila[0]);
+ });
+ return {conteo,temporadas};
+}
+function hofConstruirEquiposNacionales(){
+ const competiciones=[
+  {historial:historicoLigaFocos,indice:1,servidor:"FOCOS",nombre:"LIGA FOCOS",img:"Trofliga.png"},
+  {historial:historicoCopaFocos,indice:1,servidor:"FOCOS",nombre:"COPA FOCOS",img:"Trofcopa.png"},
+  {historial:historicoLigaEfecto,indice:1,servidor:"EFECTO",nombre:"LIGA EFECTO",img:"Trofliga.png"},
+  {historial:historicoCopaEfecto,indice:1,servidor:"EFECTO",nombre:"COPA EFECTO",img:"Trofcopa.png"}
+ ];
+ const contadores=competiciones.map(c=>({...c,...hofContarCampeonatos(c.historial,c.indice)}));
+ return hofEquiposNacionalesBase.map(base=>{
+  const titulosNacionales=[];
+  let totalNacional=0;
+  contadores.filter(c=>c.servidor===base.servidor).forEach(c=>{
+   const clave=hofNormalizarNombre(base.nombre), n=c.conteo.get(clave)||0;
+   if(n){
+    totalNacional+=n;
+    const temporadas=c.temporadas.get(clave)||[];
+    titulosNacionales.push({n,t:c.nombre,img:c.img,temp:temporadas.join(", ").replace(/, ([^,]*)$/, " y $1")});
+   }
+  });
+  const manuales=(base.titulosManuales||[]).map(t=>({...t}));
+  const totalManual=manuales.reduce((s,t)=>s+(Number(t.n)||0),0);
+  return {...base,total:totalNacional+totalManual,titulos:[...titulosNacionales,...manuales]};
+ });
+}
+const hofEquiposNacionales=hofConstruirEquiposNacionales();
+
+if(seccion=="halloffame_nacional"){
+ const ordenarPorTitulos=(a,b)=>b.total-a.total || a.nombre.localeCompare(b.nombre,"es");
+ const focos=hofEquiposNacionales.filter(e=>e.servidor==="FOCOS").sort(ordenarPorTitulos);
+ const efecto=hofEquiposNacionales.filter(e=>e.servidor==="EFECTO").sort(ordenarPorTitulos);
+ contenido.innerHTML=`
+ <h2><span class="hof-bandera-es" aria-label="Bandera de España"><span></span><span></span><span></span></span> HALL OF FAME — NACIONAL</h2>
+ <p class="hof-intro" style="color:#555;">Equipos españoles incorporados al archivo histórico. Los servidores Focos y Efecto se muestran por separado.</p>
+ <h3 style="margin-top:25px;padding:12px;background:#b71c1c;color:white;border-radius:10px;text-align:center;">SERVIDOR FOCOS</h3>
+ <div class="hof-equipos">${focos.map(hofTarjetaEquipo).join("")}</div>
+ <h3 style="margin-top:30px;padding:12px;background:#d4af37;color:#07142d;border-radius:10px;text-align:center;">SERVIDOR EFECTO</h3>
+ <div class="hof-equipos">${efecto.map(hofTarjetaEquipo).join("")}</div>
+ <button class="hof-btn" onclick="mostrar('halloffame')">⬅ VOLVER AL HALL OF FAME</button>`;
+}
+
+
+const hofEquipoSeleccionado=seccion.match(/^halloffame_(malaga|teka|targaryen|nycosmos|benimamet|tundra|lalin|diego|pulguense|metal|pontes|celtic)$/);
+if(hofEquipoSeleccionado){
+ const e=hofEquiposNacionales.find(x=>x.id===hofEquipoSeleccionado[1]);
+ contenido.innerHTML=`
+ <h2>🏆 HALL OF FAME — EQUIPO</h2>
+ <div class="hof-cabecera-equipo">
+  <img src="${e.escudo}" alt="Escudo de ${e.nombre}" onerror="this.style.opacity='.35';this.alt='Escudo no disponible';">
+  <div><h3>${e.nombre.toUpperCase()}</h3><p class="hof-pais"><span class="hof-bandera-es" aria-label="Bandera de España"><span></span><span></span><span></span></span><span>ESPAÑA · SERVIDOR ${e.servidor}</span></p><p class="hof-total"><strong>${e.total} títulos oficiales${e.excepcion?' · EXCEPCIÓN AL CRITERIO DE ACCESO':''}</strong></p></div>
+ </div>
+ <h2 style="text-align:center;">PALMARÉS POR COMPETICIÓN</h2>
+ <div class="hof-titulos-grid">${e.titulos.map(t=>`<div class="hof-titulo-card"><div class="hof-cantidad">${t.n} ×</div><img src="${t.img}" alt="Trofeo ${t.t}"><strong>${t.t}</strong><div class="hof-temporadas">Temporadas ${t.temp}</div></div>`).join("")}</div>
+ <button class="hof-btn" onclick="mostrar('halloffame_nacional')">⬅ VOLVER A NACIONAL</button>`;
+}
+
+
 
 function normalizarNombreEquipo(nombre) {
     return String(nombre || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
