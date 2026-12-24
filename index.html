@@ -2708,6 +2708,9 @@ ${seccion=="ligafocos" ? `
 <button class="boton-competicion" onclick="mostrar('ligafocos_temporada64')">⚽ TEMPORADA 64</button>
 <button class="boton-competicion" onclick="mostrar('ligafocos_temporada63')">⚽ TEMPORADA 63</button>
 <button class="boton-competicion" onclick="mostrar('ligafocos_temporada51')">⚽ TEMPORADA 51</button>
+<button class="boton-competicion" onclick="mostrar('ligafocos_temporada50')">⚽ TEMPORADA 50</button>
+<button class="boton-competicion" onclick="mostrar('ligafocos_temporada48')">⚽ TEMPORADA 48</button>
+<button class="boton-competicion" onclick="mostrar('ligafocos_temporada47')">⚽ TEMPORADA 47</button>
 ` : seccion=="ligaefecto" ? `
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada70')">⚽ TEMPORADA 70</button>
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada69')">⚽ TEMPORADA 69</button>
@@ -2730,6 +2733,7 @@ ${seccion=="ligafocos" ? `
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada50')">⚽ TEMPORADA 50</button>
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada49')">⚽ TEMPORADA 49</button>
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada48')">⚽ TEMPORADA 48</button>
+<button class="boton-competicion" onclick="mostrar('ligaefecto_temporada47')">⚽ TEMPORADA 47</button>
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada46')">⚽ TEMPORADA 46</button>
 <button class="boton-competicion" onclick="mostrar('ligaefecto_temporada45')">⚽ TEMPORADA 45</button>
 ` : `
@@ -3726,8 +3730,138 @@ border-radius:10px;
 
 }
 
+
+if(seccion=="ligafocos_temporada50"){
+
+contenido.innerHTML=`
+
+<button class="boton-competicion" onclick="mostrar('ligafocos')" style="
+padding:10px 20px;
+background:#d4af37;
+color:#07142d;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+margin-bottom:20px;
+">
+⬅ VOLVER A LIGA FOCOS
+</button>
+
+<h2>🏆 LIGA FOCOS - TEMPORADA 50</h2>
+
+<img src="Temp50Focos.jpg" style="
+width:100%;
+max-width:1200px;
+display:block;
+margin:20px auto;
+border-radius:10px;
+">
+
+`;
+
+}
+
+
+if(seccion=="ligafocos_temporada48"){
+
+contenido.innerHTML=`
+
+<button class="boton-competicion" onclick="mostrar('ligafocos')" style="
+padding:10px 20px;
+background:#d4af37;
+color:#07142d;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+margin-bottom:20px;
+">
+⬅ VOLVER A LIGA FOCOS
+</button>
+
+<h2>🏆 LIGA FOCOS - TEMPORADA 48</h2>
+
+<img src="Temp48Focos.jpg" style="
+width:100%;
+max-width:1200px;
+display:block;
+margin:20px auto;
+border-radius:10px;
+">
+
+`;
+
+}
+
+
+if(seccion=="ligafocos_temporada47"){
+
+contenido.innerHTML=`
+
+<button class="boton-competicion" onclick="mostrar('ligafocos')" style="
+padding:10px 20px;
+background:#d4af37;
+color:#07142d;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+margin-bottom:20px;
+">
+⬅ VOLVER A LIGA FOCOS
+</button>
+
+<h2>🏆 LIGA FOCOS - TEMPORADA 47</h2>
+
+<img src="Temp47Focos.jpg" style="
+width:100%;
+max-width:1200px;
+display:block;
+margin:20px auto;
+border-radius:10px;
+">
+
+`;
+
+}
+
+
+
 // LIGA EFECTO - TEMPORADA 70
 // ========================================
+
+if(seccion=="ligaefecto_temporada47"){
+
+contenido.innerHTML=`
+
+<button class="boton-competicion" onclick="mostrar('ligaefecto')" style="
+padding:10px 20px;
+background:#d4af37;
+color:#07142d;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+margin-bottom:20px;
+">
+⬅ VOLVER A LIGA EFECTO
+</button>
+
+<h2>🏆 LIGA EFECTO - TEMPORADA 47</h2>
+
+<img src="Temp47Efecto.jpg" style="
+width:100%;
+max-width:1200px;
+display:block;
+margin:20px auto;
+border-radius:10px;
+">
+
+`;
+
+}
+
 
 if(seccion=="ligaefecto_temporada70"){
 
